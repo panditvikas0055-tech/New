@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+height:100vh;
+background:linear-gradient(-45deg,#ff512f,#dd2476,#24c6dc,#514a9d);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+color:white;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* CAT */
+.cat-screen{text-align:center}
+.cat{
+font-size:110px;
+cursor:pointer;
+animation:bounce 2s infinite;
+}
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+}
+.tap-text{font-size:1.2rem}
+
+/* POPUP */
+.popup{
+display:none;
+background:rgba(255,255,255,0.18);
+backdrop-filter:blur(15px);
+padding:35px;
+border-radius:30px;
+width:90%;
+max-width:430px;
+box-shadow:0 0 40px rgba(255,255,255,0.6);
+animation:pop 1s ease;
+}
+@keyframes pop{
+from{transform:scale(0.5);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+h1{text-shadow:0 0 20px #ff4d6d}
+.year{font-size:3rem}
+.name{margin:10px 0;color:#ffe3ec}
+#lineText{
+margin-top:15px;
+line-height:1.8;
+min-height:160px;
+}
+
+/* EFFECTS */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(100vh);opacity:1}
+to{transform:translateY(-10vh);opacity:0}
+}
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+background:white;
+animation:boom 1.5s ease-out;
+}
+@keyframes boom{
+from{transform:scale(0);opacity:1}
+to{transform:scale(10);opacity:0}
+}
+button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:1rem;
+cursor:pointer;
+box-shadow:0 0 20px #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_8b5c7c5e15.mp3">
+</audio>
+
+<!-- CAT SCREEN -->
+<div class="cat-screen" id="catScreen">
+<div class="cat" onclick="startShow()">😺</div>
+<div class="tap-text">Please tap me 🐾</div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<h1>🎉 Happy New Year 🎉</h1>
+<div class="year">2026</div>
+<div class="name">✨ Monika ✨</div>
+<div id="lineText"></div>
+<button onclick="bff()">Best Friends Forever 💕</button>
+</div>
+
+<script>
+const lines=[
+"Dear Monika 💖",
+"",
+"2026 sirf ek saal nahi…",
+"yeh ek nayi shuruaat hai ✨",
+"",
+"Har sapna jo tu dekhe 💭",
+"woh poora ho 💫",
+"",
+"Har smile jo aaye 😊",
+"woh kabhi kam na ho",
+"",
+"You are very special 🥺",
+"Best Friends Forever 💕",
+"Happy New Year 2026 🎆"
+];
+
+function speak(text){
+let msg=new SpeechSynthesisUtterance(text);
+let voices=speechSynthesis.getVoices();
+msg.voice=voices.find(v=>v.name.toLowerCase().includes("female")) || voices[0];
+msg.rate=0.85;
+msg.pitch=1.3;
+speechSynthesis.speak(msg);
+}
+
+function typeLines(){
+let box=document.getElementById("lineText");
+let i=0,j=0;
+function type(){
+if(i<lines.length){
+if(j<lines[i].length){
+box.innerHTML+=lines[i][j];
+j++;
+setTimeout(type,50);
+}else{
+box.innerHTML+="<br>";
+j=0;i++;
+setTimeout(type,350);
+}
+}
+}
+type();
+}
+
+function startShow(){
+speak("Heyyy, please tap me");
+document.getElementById("bgMusic").play();
+
+setTimeout(()=>{
+speak("Happy New Year Monika");
+document.getElementById("catScreen").style.display="none";
+document.getElementById("popup").style.display="block";
+typeLines();
+},1200);
+
+/* HEARTS */
+for(let i=0;i<30;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(h);
+}
+
+/* FIREWORKS */
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*100+"vh";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1500);
+},300);
+}
+
+function bff(){
+speak("Best Friends Forever");
+alert("Best Friends Forever 💕🥂");
+}
+</script>
+
+</body>
+</html>
